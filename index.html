@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Khushi ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #10000a;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            color: #fff;
+        }
+
+        /* Falling Heart/Tulip Effect Layers */
+        .tulip {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 99;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* App Shell Layout Framework */
+        #main-structure {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #1f0012 0%, #080005 100%);
+        }
+
+        .content-body {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+            padding-bottom: 95px;
+        }
+
+        /* Glassmorphism Pink Panel Container Box */
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            max-height: 75vh;
+            overflow-y: auto;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 0 35px rgba(255, 20, 147, 0.45);
+            border: 2px solid #ff4da6;
+            text-align: center;
+            background: rgba(15, 0, 8, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Text Custom Styles */
+        h1.cursive-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            color: #ff66b3;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+            margin-bottom: 12px;
+        }
+
+        .heartfelt-letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            line-height: 1.6;
+            color: #ffe6f2;
+            text-align: justify;
+            padding: 0 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
+
+        .final-love-card {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed #ff4da6;
+            border-radius: 20px;
+            background: rgba(255, 20, 147, 0.1);
+        }
+
+        .final-love-card img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            border: 2px solid #ffe6f2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        /* Interactive Cake Layout */
+        .cake-container {
+            position: relative;
+            margin: 35px auto 20px auto;
+            width: 160px;
+            cursor: pointer;
+        }
+        .cake {
+            width: 160px;
+            height: 90px;
+            background: #ff4da6;
+            border-radius: 18px 18px 0 0;
+            position: relative;
+            box-shadow: 0 6px #d41077;
+        }
+        .cream {
+            width: 160px;
+            height: 25px;
+            background: #ffe6f2;
+            position: absolute;
+            top: 0;
+            border-radius: 18px 18px 8px 8px;
+        }
+        .candle {
+            width: 10px;
+            height: 35px;
+            background: #fff;
+            position: absolute;
+            top: -35px;
+            left: 75px;
+            border-radius: 3px;
+        }
+        .flame {
+            width: 14px;
+            height: 20px;
+            background: #ff9900;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: -2px;
+            box-shadow: 0 0 12px #ff9900;
+            animation: flicker 0.1s infinite alternate;
+        }
+        @keyframes flicker {
+            from { transform: scale(1); } to { transform: scale(1.15); }
+        }
+
+        /* Puzzle Game Grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 20px auto;
+            max-width: 320px;
+        }
+        .card {
+            height: 65px;
+            background: #ff4da6;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: transparent;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+        .card.flipped, .card.matched {
+            background: #ffe6f2;
+            color: #ff1493;
+            transform: rotateY(180deg);
+        }
+
+        /* Bottom Tab Strip Nav Controls */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: rgba(15, 0, 8, 0.96);
+            border-top: 2px solid #ff4da6;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #ff99cc;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-item span.icon {
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 20px;
+            box-shadow: 0 0 15px #ff1493;
+            transition: 0.3s;
+        }
+        .action-btn:hover {
+            box-shadow: 0 0 25px #ff66b3;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-structure">
+        
+        <div class="content-body">
+            
+            <div id="tab-letter" class="tab-content active">
+                <h1 class="cursive-title">To My Absolute Favorite Person ✨</h1>
+                <div class="heartfelt-letter">
+                    "Happy 18th Birthday, Khushi! Today is the most beautiful day of the year because it celebrates the day you came into this world and made everything infinitely brighter. You are my princess, the most gorgeous, intelligent, and pure soul I have ever known, and I love you so deeply, so completely, and so madly that words often fall short. From the moment you walked into my life, you changed my entire universe; you became my safe haven, my ultimate happiness, and the reason behind every smile that lights up my face. Watching you prepare so hard for your CA exams with such fierce dedication fills my heart with immense pride, and it makes me fall in love with you even more every single day. I want to promise you today that no matter where life takes us, no matter how tough the storms get, I will stand right beside you, holding your hand through every high and low, shielding you from every sorrow, and celebrating every single victory by your side. You are the perfect melody to my chaotic life, the calm to my storm, and my true absolute everything. In a world full of temporary things, my love for you is an eternal promise, a bond that grows stronger with every heartbeat and deeper with every passing second. You deserve all the stars in the night sky, all the happiness in the universe, and a love that never fades, and I promise to spend the rest of my life trying to give you exactly that. Thank you for choosing me, thank you for being my best friend, my love, and my constant anchor. Today, as you step into this beautiful new chapter of turning 18, I pray that every single dream of yours comes true, that your path is always lit with joy, and that your laughter echoes forever. I love you more than life itself, my absolute princess, my future, and my forever dynamic queen. Happy Birthday, Khushi!"
+                </div>
+            </div>
+
+            <div id="tab-cake" class="tab-content">
+                <h1 class="cursive-title">Make A Wish, Khushi 🎂</h1>
+                <p style="color: #ffb3d9; font-size: 13px;">Tap the flame to blow the candle & cut the cake!</p>
+                <div class="cake-container" onclick="blowCandle()">
+                    <div class="cake">
+                        <div class="cream"></div>
+                        <div class="candle"><div class="flame" id="candle-flame"></div></div>
+                    </div>
+                </div>
+                <h2 id="cake-status" class="cursive-title" style="font-size: 30px; margin-top: 20px; opacity: 0; transition: 0.5s;">Happy Birthday to You! 🎉 🎉</h2>
+            </div>
+
+            <div id="tab-game" class="tab-content">
+                <h1 class="cursive-title">Love Match Game 🧠</h1>
+                <p style="color: #ffb3d9; font-size: 13px;">Find the matching romantic pairs, Khushi!</p>
+                <div class="game-grid" id="grid"></div>
+                <h2 id="game-status" class="cursive-title" style="font-size: 26px; display:none; color: #fff;">You Won! You are perfect! 💖</h2>
+            </div>
+
+            <div id="tab-playlist" class="tab-content">
+                <h1 class="cursive-title">Our Romantic Melody 🎵</h1>
+                <p style="margin-bottom: 15px; color: #ffe6f2; font-size: 14px;">Click below to play our favorite track in the background!</p>
+                <div style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 15px; border: 2px dashed #ff4da6;">
+                    <p style="font-weight: bold; color: #ff66b3; font-family: 'Dancing Script', cursive; font-size: 26px;">💖 Now Playing 💖</p>
+                    <p style="font-style: italic; margin-top: 5px;">Sheesha (Mitta Ror ft. Swara Verma) 🎧</p>
+                </div>
+                <a href="https://youtu.be/aRNfSqsgrgE?si=J73iTXKbTwLJlkyN" target="_blank" class="action-btn">Play Song on YouTube 🎵</a>
+            </div>
+
+            <div id="tab-story" class="tab-content">
+                <h1 class="cursive-title">Our Forever Bond ✨</h1>
+                <div class="final-love-card">
+                    <img src="https://i.ibb.co/xKMBxPLT/1782827008915.png" alt="Khushi and Eeshan Bond">
+                    <p class="heartfelt-letter" style="font-size: 26px; text-align: center; color: #ff66b3; font-family: 'Dancing Script', cursive; margin-top: 10px;">
+                        "forever yours baccha ...<br>Yours eeshan forever and ever"
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('tab-letter', this)"><span class="icon">💌</span><div>Letter</div></div>
+            <div class="nav-item" onclick="switchTab('tab-cake', this)"><span class="icon">🎂</span><div>Cake</div></div>
+            <div class="nav-item" onclick="switchTab('tab-game', this)"><span class="icon">🧠</span><div>Game</div></div>
+            <div class="nav-item" onclick="switchTab('tab-playlist', this)"><span class="icon">🎵</span><div>Playlist</div></div>
+            <div class="nav-item" onclick="switchTab('tab-story', this)"><span class="icon">💝</span><div>Our Story</div></div>
+        </nav>
+
+    </div>
+
+    <script>
+        // Tab Navigation Switching Engine Layout
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+            
+            if(tabId === 'tab-game') { resetGame(); }
+        }
+
+        // Falling Elements Canvas Generator Loop System
+        const flowers = ['🌷', '🌸', '✨', '❤️'];
+        setInterval(() => {
+            let tulip = document.createElement("div");
+            tulip.className = "tulip";
+            tulip.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            tulip.style.left = Math.random() * 100 + "vw";
+            tulip.style.fontSize = (16 + Math.random() * 20) + "px";
+            tulip.style.animationDuration = (3.5 + Math.random() * 3) + "s";
+            document.body.appendChild(tulip);
+            setTimeout(() => { tulip.remove(); }, 6500);
+        }, 350);
+
+        function blowCandle() {
+            document.getElementById('candle-flame').style.display = 'none';
+            document.getElementById('cake-status').style.opacity = '1';
+        }
+
+        // Memory Grid Logic Engine
+        const emojis = ['💖', '💖', '💘', '💘', '💍', '💍', '🌸', '🌸', '🧸', '🧸', '🔮', '🔮', '👑', '👑', '🎈', '🎈'];
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        function resetGame() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            document.getElementById('game-status').style.display = 'none';
+            flippedCards = [];
+            matchedCount = 0;
+            
+            let shuffled = emojis.sort(() => 0.5 - Math.random());
+            shuffled.forEach((emoji) => {
+                let card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.emoji = emoji;
+                card.innerHTML = emoji;
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length < 2 && !this.classList.contains('flipped') && !this.classList.contains('matched')) {
+                this.classList.add('flipped');
+                flippedCards.push(this);
+                if (flippedCards.length === 2) { setTimeout(checkMatch, 500); }
+            }
+        }
+
+        function checkMatch() {
+            let c1 = flippedCards[0]; let c2 = flippedCards[1];
+            if (c1.dataset.emoji === c2.dataset.emoji) {
+                c1.classList.add('matched'); c2.classList.add('matched');
+                matchedCount += 2;
+                if (matchedCount === emojis.length) { document.getElementById('game-status').style.display = 'block'; }
+            } else {
+                c1.classList.remove('flipped'); c2.classList.remove('flipped');
+            }
+            flippedCards = [];
+        }
+    </script>
+</body>
+          </html>
